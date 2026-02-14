@@ -20,14 +20,16 @@ class _homePageState extends State<homePage> {
 
       body: ListView(
         children: [
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
+          ToDoTile(
+            taskName: "MAKE TOTURIAL",
+            taskCompleted: false,
+            onChanged: (p0) {},
+          ),
+          ToDoTile(
+            taskName: "MAKE TOTURIAL",
+            taskCompleted: false,
+            onChanged: (p0) {},
+          ),
         ],
       ),
     );

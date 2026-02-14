@@ -19,7 +19,7 @@ class ToDoTile extends StatelessWidget {
         padding: EdgeInsets.all(24),
         child: Row(
           children: [
-            Checkbox(value: value, onChanged: onChanged),
+            Checkbox(value: taskCompleted, onChanged: onChanged),
             Text("make Homework"),
           ],
         ),
