@@ -9,6 +9,21 @@ class homePage extends StatefulWidget {
 }
 
 class _homePageState extends State<homePage> {
+  //list of todotasks
+  List toDoList = [
+    ["make toturial", false],
+    ["homework", false],
+  ];
+
+  //check box was tapped
+
+  void checkBoxChanged(bool? value, int index) {
+setState(() {
+  toDoList[index][1]=!toDoList[index][1];
+});
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,19 +33,15 @@ class _homePageState extends State<homePage> {
         backgroundColor: Colors.deepPurple,
       ),
 
-      body: ListView(
-        children: [
-          ToDoTile(
-            taskName: "MAKE TOTURIAL",
-            taskCompleted: false,
-            onChanged: (p0) {},
-          ),
-          ToDoTile(
-            taskName: "MAKE TOTURIAL",
-            taskCompleted: false,
-            onChanged: (p0) {},
-          ),
-        ],
+      body: ListView.builder(
+        itemCount: toDoList.length,
+        itemBuilder: (context, index) {
+          return ToDoTile(
+            onChanged: (value) => checkBoxChanged(value, index),
+            taskCompleted: toDoList[index][1],
+            taskName: toDoList[index][0],
+          );
+        },
       ),
     );
   }
